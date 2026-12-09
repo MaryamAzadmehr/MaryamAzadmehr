@@ -48,7 +48,7 @@ The card has two parts:
 | `card/make_ascii.py` | Makes `card/art.txt` from a photo |
 | `card/stats.json` | The last GitHub numbers |
 | `card/font.woff2` | JetBrains Mono, put inside the cards so every column lines up |
-| `.github/workflows/profile-card.yml` | Draws the card again every day with fresh numbers |
+| `.github/workflows/profile-card.yml` | Draws the card again every day, and on every push that changes `card/generate.py` or `card/art.txt` |
 
 The GitHub stats (repos, stars, followers, following, commits, contributions) and the uptime are updated every day by the workflow. To update them now: **Actions → Profile card → Run workflow**.
 

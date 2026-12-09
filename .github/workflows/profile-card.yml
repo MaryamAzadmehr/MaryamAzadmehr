@@ -1,6 +1,13 @@
 name: Profile card
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "card/generate.py"
+      - "card/art.txt"
+      - "card/font.woff2"
+      - ".github/workflows/profile-card.yml"
   schedule:
     - cron: "17 4 * * *" # every day at 04:17 UTC
   workflow_dispatch:
