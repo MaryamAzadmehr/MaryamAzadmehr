@@ -1,4 +1,4 @@
-name: Update GitHub Profile Stats
+name: Contribution snake
 
 on:
   schedule:
@@ -7,8 +7,8 @@ on:
   workflow_dispatch: # Allow manual trigger
 
 jobs:
-  update-readme:
-    name: Update Profile README
+  snake:
+    name: Draw the contribution snake
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -34,17 +34,3 @@ jobs:
           build_dir: dist
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Update README Timestamp
-        run: |
-          echo "<!-- Last Updated: $(date -u '+%Y-%m-%d %H:%M:%S UTC') -->" >> README.md
-          git config --local user.email "action@github.com"
-          git config --local user.name "GitHub Action"
-          git add README.md
-          git diff --quiet && git diff --staged --quiet || git commit -m "🤖 Auto-update profile stats"
-
-      - name: Push Changes
-        uses: ad-m/github-push-action@master
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          branch: ${{ github.ref }}

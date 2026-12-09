@@ -33,3 +33,6 @@ __pycache__/
 .freebuff/
 preview*.png
 colors-test*.png
+
+# macOS files on external drives
+._*
